@@ -50,6 +50,16 @@ An observation must never silently become an accusation or conclusion.
 
 CPU, memory, storage, battery, display, sensors, operating system, network state, Bluetooth, NFC, VPN and other information legitimately exposed by Android.
 
+### Network Operations
+
+A separate owner-operated network diagnostics area adds:
+- Android-reported active transport, VPN state, interface addresses, default gateway and DNS servers.
+- User-triggered hostname resolution using the DNS configuration currently supplied to Android.
+- A browser hand-off to an exposed private/link-local router gateway.
+- Shortcuts to Android VPN / Private DNS settings and official Termux, Rethink DNS, WireGuard and OpenWrt resources.
+
+The initial Network Operations release is diagnostic and read-only. It does not scan other devices, capture traffic, collect credentials, exploit systems, silently change VPN settings, or modify router configuration. See [Network Operations architecture and roadmap](./docs/network-operations/README.md).
+
 ### Application Observatory
 
 Installed applications to the extent Android permits, including system/user classification and observable permission/access information. Android package-visibility restrictions remain explicit.
