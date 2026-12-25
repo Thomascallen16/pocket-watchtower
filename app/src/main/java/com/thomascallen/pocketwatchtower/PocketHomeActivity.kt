@@ -140,6 +140,7 @@ class PocketHomeActivity : ComponentActivity() {
             item { DashboardButton("APPLICATIONS", "Installed, removed, or otherwise observed application changes.") { page = DashboardPage.APPLICATIONS } }
             item { DashboardButton("PROCESSES", "Running processes and process-related observations.") { page = DashboardPage.PROCESSES } }
             item { DashboardButton("CONNECTIONS", "Network, VPN, pairing, and other connection observations.") { page = DashboardPage.CONNECTIONS } }
+            item { DashboardButton("NETWORK OPERATIONS", "Local network diagnostics, DNS checks, router administration and privacy tools.") { startActivity(Intent(this@PocketHomeActivity, NetworkOperationsActivity::class.java)) } }
             item { DashboardButton("EVIDENCE RECORD", "Timeline, hashes, integrity, snapshots, and evidence gaps.") { page = DashboardPage.EVIDENCE } }
             item {
                 Button(onClick = { startActivity(Intent(this@PocketHomeActivity, MainActivity::class.java)) }, modifier = Modifier.fillMaxWidth()) {
