@@ -36,6 +36,9 @@ jobs:
           test -n "$VERSION"
           echo "Validating Pocket Watchtower v$VERSION"
 
+      - name: Run local unit tests
+        run: gradle :app:testDebugUnitTest --stacktrace
+
       - name: Build debug APK
         run: gradle :app:assembleDebug --stacktrace
 
