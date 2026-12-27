@@ -11,7 +11,7 @@ Network Operations extends Pocket Watchtower from a device observatory into an o
 - Owner-triggered DNS hostname resolution using the DNS configuration currently supplied to Android.
 - A browser hand-off to a detected private/link-local default gateway. Router credentials remain in the router's own interface.
 - Shortcuts to official Termux, Rethink DNS, WireGuard and OpenWrt resources.
-- Shortcuts to Android VPN and Private DNS settings.
+- Shortcuts to Android VPN and Private DNS settings. The Private DNS deep link is best-effort because OEM settings apps may not expose the same screen; the app falls back to Android's wireless settings.
 - Explicit capability and visibility boundaries.
 
 ## Architecture
