@@ -224,8 +224,19 @@ private fun NetworkOperationsScreen(onBack: () -> Unit) {
                     }
                     OutlinedButton(
                         onClick = {
-                            val action = if (android.os.Build.VERSION.SDK_INT >= 28) Settings.ACTION_PRIVATE_DNS_SETTINGS else Settings.ACTION_WIRELESS_SETTINGS
-                            runCatching { context.startActivity(Intent(action)) }
+                            val privateDnsIntent =
+                                if (android.os.Build.VERSION.SDK_INT >= 28) {
+                                    Intent("android.settings.PRIVATE_DNS_SETTINGS")
+                                } else {
+                                    Intent(Settings.ACTION_WIRELESS_SETTINGS)
+                                }
+                            runCatching {
+                                context.startActivity(privateDnsIntent)
+                            }.onFailure {
+                                context.startActivity(
+                                    Intent(Settings.ACTION_WIRELESS_SETTINGS)
+                                )
+                            }
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) { Text("ANDROID PRIVATE DNS SETTINGS") }
