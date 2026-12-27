@@ -9,7 +9,8 @@ Network Operations extends Pocket Watchtower from a device observatory into an o
 - Android-reported active transport, validated connectivity, metered status and VPN transport state.
 - Android-reported interface name, local link addresses, default gateway and DNS servers.
 - Owner-triggered DNS hostname resolution using the DNS configuration currently supplied to Android.
-- A browser hand-off to a detected private/link-local default gateway. Router credentials remain in the router's own interface.
+- A browser hand-off to a detected private/link-local default gateway, including RFC1918 IPv4, IPv4 link-local, IPv6 Unique Local and IPv6 link-local addresses. IPv6 zone identifiers are escaped when formatted for URLs.
+- HTTPS-first router hand-off with a clear warning; HTTP is available only after the user explicitly chooses the unencrypted option.
 - Shortcuts to official Termux, Rethink DNS, WireGuard and OpenWrt resources.
 - Shortcuts to Android VPN and Private DNS settings. The Private DNS deep link is best-effort because OEM settings apps may not expose the same screen; the app falls back to Android's wireless settings.
 - Explicit capability and visibility boundaries.
@@ -18,7 +19,9 @@ Network Operations extends Pocket Watchtower from a device observatory into an o
 
 The Network Operations screen is a separate activity and feature boundary. It does not alter the existing Device Observatory, event store, baseline, hash chain, or owner-remediation model.
 
-Android's ConnectivityManager and LinkProperties are the source of network facts. DNS resolution is user-triggered and runs off the UI thread. Values unavailable from Android are displayed as unavailable rather than inferred.
+Android's ConnectivityManager and LinkProperties are the source of network facts. A missing active network is described as unavailable to the app, not proof that the device has no connectivity. DNS resolution is user-triggered, runs in an interruptible IO coroutine, is cancelled with the screen, and has an eight-second timeout. Values unavailable from Android are displayed as unavailable rather than inferred.
+
+Pure gateway classification and hostname validation are covered by local JUnit tests for private/public IPv4, IPv6 ULA/link-local, loopback rejection, IPv6 URL formatting and malformed hostnames.
 
 External tools remain independently installed and permissioned:
 - Termux provides a user-managed Linux command-line environment.
